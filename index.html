@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body class="bg-[#020618] text-gray-200 min-h-screen">
+    <div class="max-w-6xl mx-auto px-4 py-8">
+      <!-- Navbar -->
+      <div
+        class="fixed top-0 left-0 w-full bg-[#0F172B] border-b border-gray-700 z-50"
+      >
+        <div
+          class="max-w-3xl mx-auto px-4 py-4 flex justify-between items-center"
+        >
+          <h1 class="text-2xl font-semibold text-[#F1F5F9]">
+            User Management System
+          </h1>
+
+          <div class="flex items-center gap-2 text-sm text-gray-400">
+            <i class="fas fa-users text-[#90A1B9]"></i>
+            <span id="user-count" class="text-[#90A1B9]"> 0 users</span>
+          </div>
+        </div>
+
+        <div class="max-w-3xl mx-auto px-4 pb-4 relative">
+          <i
+            class="fas fa-magnifying-glass absolute left-8 top-6 transform -translate-y-1/2 text-gray-400"
+          ></i>
+
+          <input
+            id="search"
+            type="text"
+            placeholder="Search by name or email..."
+            class="w-full bg-[#314158] border px-10 py-2"
+          />
+        </div>
+      </div>
+      <!-- Filter -->
+      <div class="pt-28 flex justify-center">
+        <div class="w-full max-w-2xl bg-[#1D293D80] border border-gray-700 p-6">
+          <h2 class="text-sm mb-5 text-gray-400 text-start">
+            <i class="fas fa-filter text-gray-400"></i>
+            Filters & Sort
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <select
+              id="filter-role"
+              class="bg-[#0B1120] border border-gray-700 rounded-lg px-3 py-2 cursor-pointer"
+            >
+              <option value="">Roles</option>
+              <option>Engineering Manager</option>
+              <option>Senior Developer</option>
+              <option>Product Designer</option>
+              <option>Marketing Lead</option>
+              <option>Data Analyst</option>
+              <option>DevOps Engineer</option>
+              <option>HR Manager</option>
+              <option>Sales Executive</option>
+              <option>UX Researcher</option>
+              <option>Content Writer</option>
+              <option>Junior Developer</option>
+              <option>Product Manager</option>
+            </select>
+
+            <select
+              id="filter-department"
+              class="bg-[#0B1120] border border-gray-700 rounded-lg px-3 py-2 cursor-pointer"
+            >
+              <option value="">Departments</option>
+              <option>Engineering</option>
+              <option>Design</option>
+              <option>Marketing</option>
+              <option>Analytics</option>
+              <option>Human Resources</option>
+              <option>Sales</option>
+              <option>Product</option>
+            </select>
+
+            <select
+              id="filter-status"
+              class="bg-[#0B1120] border border-gray-700 rounded-lg px-3 py-2 cursor-pointer"
+            >
+              <option value="">Status</option>
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+
+            <select
+              id="sort"
+              class="bg-[#0B1120] border border-gray-700 rounded-lg px-3 py-2 cursor-pointer"
+            >
+              <option value="">Sort By Date</option>
+              <option value="asc">Oldest First</option>
+              <option value="desc">Newest First</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- User List -->
+      <div id="users" class="space-y-4">
+        <p class="text-center text-gray-400">Loading users...</p>
+      </div>
+    </div>
+      <!-- modal -->
+
+    <div
+      id="modal"
+      class="fixed inset-0 bg-black mt-8 bg-opacity-50 hidden justify-center items-start pt-24 px-4 z-50 overflow-auto"
+    >
+      <div
+        class="bg-[#1D293D] rounded-md w-full max-w-md p-5 relative shadow-lg"
+      >
+        <button
+          id="modal-close"
+          class="absolute top-4 right-4 text-gray-400 hover:text-white cursor-pointer"
+        >
+          ✕
+        </button>
+
+        <h2 class="text-lg font-semibold mb-4 text-start text-[#F1F5F9]">
+          User Details
+        </h2>
+
+        <div class="flex items-start gap-3 border-t border-gray-700 pt-3 mb-4">
+          <img id="modal-avatar" src="" class="w-14 h-14 rounded-full" />
+          <div class="flex-1 flex flex-col gap-1">
+            <h3
+              class="font-semibold text-md flex items-center gap-2 text-[#F1F5F9]"
+            >
+              <span id="modal-name"></span>
+            </h3>
+            <p class="text-sm text-[#90A1B9] flex items-center gap-2">
+              <i class="fas fa-envelope text-[#90A1B9]"></i>
+              <span id="modal-email"></span>
+            </p>
+            <div class="text-sm text-[#90A1B9] flex flex-col gap-1 mt-1 py-1">
+              <div class="flex items-center gap-2">
+                <i class="fas fa-user-tag text-[#90A1B9]"></i>
+                <span id="modal-role"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-building text-[#90A1B9]"></i>
+                <span id="modal-department"></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <i class="fas fa-calendar-alt text-[#90A1B9]"></i>
+                <span id="modal-joined"></span>
+              </div>
+            </div>
+          </div>
+          <span
+            id="modal-status"
+            class="cursor-pointer ml-auto bg-[#008236] text-xs px-3 py-1 flex items-center gap-1 text-white"
+          >
+            Active
+          </span>
+        </div>
+
+        <h3 class="text-sm text-gray-400 mb-2 border-t border-gray-700 pt-2">
+          Performance Metrics
+        </h3>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4 border-b border-gray-700 pb-2"
+        >
+          <div
+            class="bg-[#314158] rounded-lg px-3 py-2 text-center flex flex-col items-center gap-1 w-full h-24"
+          >
+            <p class="text-sm text-gray-400">Projects Completed</p>
+            <p id="projects-completed" class="text-lg font-semibold mt-0.5"></p>
+          </div>
+          <div
+            class="bg-[#314158] rounded-lg px-3 py-2 text-center flex flex-col items-center gap-1 w-full h-24"
+          >
+            <p class="text-sm text-gray-400">Tasks Completed</p>
+            <p id="tasks-completed" class="text-lg font-semibold mt-0.5"></p>
+          </div>
+          <div
+            class="bg-[#314158] rounded-lg px-3 py-2 text-center flex flex-col items-center gap-1 w-full h-24"
+          >
+            <p class="text-sm text-gray-400">Hours Logged</p>
+            <p id="hours-logged" class="text-lg font-semibold mt-0.5"></p>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button
+            onclick="
+              document.getElementById('modal').classList.add('hidden');
+              document.getElementById('modal').classList.remove('flex');
+            "
+            class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./js/controller.js"></script>
+  </body>
+</html>
